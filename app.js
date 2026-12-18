@@ -1,7 +1,7 @@
 // PadsForHer prototype: hash routing and the interactive bits. No data leaves the page.
 (function () {
-  const screens = ['home', 'learn', 'track', 'circle', 'give'];
-  const tabOf = { home: 'home', learn: 'learn', track: 'track', circle: 'circle', give: 'circle' };
+  const screens = ['home', 'learn', 'track', 'circle', 'give', 'points'];
+  const tabOf = { home: 'home', learn: 'learn', track: 'track', circle: 'circle', give: 'circle', points: 'circle' };
 
   function show() {
     const id = screens.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
@@ -90,6 +90,18 @@
     const b = document.createElement('button'); b.className = 'pay'; b.textContent = 'Send ₦ for pads';
     b.onclick = () => { if (b.classList.contains('done')) return; b.classList.add('done'); b.textContent = 'Sent'; helped++; document.getElementById('helped').textContent = helped + ' girls'; };
     row.appendChild(b); aEl.appendChild(row);
+  });
+
+  // Pharmacy pad points (pads, not cash)
+  const pts = [['[PHARMACY NAME], Kajola', '1.2 km · open till 8pm', 32, 'PadsForHer'], ['[PHARMACY NAME], Oke-Aro', '2.6 km · open till 9pm', 7, '[SPONSOR]'], ['[PHARMACY NAME], Akure South', '3.9 km · open 24 hours', 18, '[SPONSOR]']];
+  const pEl = document.getElementById('points-list');
+  pts.forEach(([name, meta, packs, sponsor]) => {
+    const c = document.createElement('div'); c.className = 'card col gap8';
+    const bar = (n) => `<div style="height:8px;border-radius:4px;background:#F6D5DF;overflow:hidden"><div style="height:8px;width:${Math.min(100, n * 2)}%;background:${n < 10 ? '#D9573E' : '#1F6B4A'}"></div></div>`;
+    c.innerHTML = `<div class="row between gap8"><span class="col gap4"><b style="font-size:15px">${name}</b><small class="muted">${meta}</small></span><span class="badge-ok" style="white-space:nowrap">✓ Verified</span></div><div class="barw">${bar(packs)}</div><div class="row between"><small class="strong left">${packs} packs left · ${sponsor}</small></div>`;
+    const b = document.createElement('button'); b.className = 'pay bigbtn'; b.style.cssText = 'height:36px;padding:0 12px;font-size:12px;border-radius:10px'; b.textContent = 'Donate 10 packs';
+    b.onclick = () => { if (b.disabled) return; packs += 10; c.querySelector('.barw').innerHTML = bar(packs); c.querySelector('.left').textContent = packs + ' packs left · ' + sponsor; b.textContent = 'Thank you!'; b.disabled = true; };
+    c.lastElementChild.appendChild(b); pEl.appendChild(c);
   });
 
   show();
