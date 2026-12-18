@@ -1,12 +1,12 @@
 // PadsForHer prototype: hash routing and the interactive bits. No data leaves the page.
 (function () {
-  const screens = ['cover', 'signin', 'home', 'learn', 'track', 'circle', 'give', 'points', 'pharmacy'];
-  const tabOf = { cover: '', signin: '', home: 'home', learn: 'learn', track: 'track', circle: 'circle', give: 'circle', points: 'circle', pharmacy: '' };
+  const screens = ['cover', 'signin', 'home', 'learn', 'track', 'circle', 'give', 'points', 'pharmacy', 'register'];
+  const tabOf = { cover: '', signin: '', home: 'home', learn: 'learn', track: 'track', circle: 'circle', give: 'circle', points: 'circle', pharmacy: '', register: '' };
 
   let current = null, lastScreen = null;
   function show() {
     const id = screens.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'cover';
-    document.body.classList.toggle('noTabs', id === 'signin' || id === 'cover' || id === 'pharmacy');
+    document.body.classList.toggle('noTabs', id === 'signin' || id === 'cover' || id === 'pharmacy' || id === 'register');
     document.body.classList.toggle('coverOn', id === 'cover');
     if (id !== current) { lastScreen = current; current = id; }
     document.querySelectorAll('.screen').forEach((s) => {
@@ -41,7 +41,7 @@
   }
 
   // Sign in (prototype: no account check yet)
-  const tints = { 'A girl who needs support': '#FBE3EA', 'I just want to track my period': '#ECE4FC', 'A big sis or big bro who wants to give': '#FFE6BF', 'A pharmacy or sponsor': '#D9F2E4' };
+  const tints = { 'A girl who needs support': '#FBE3EA', 'I just want to track my period': '#ECE4FC', 'A big sis or big bro who wants to give': '#FFE6BF', 'A pharmacy or sponsor': '#D9F2E4', 'A nurse, teacher or volunteer': '#FFF0D9' };
   const rEl = document.getElementById('roles'); let role = 'A girl who needs support';
   Object.keys(tints).forEach((label) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'role fun'; b.textContent = label;
@@ -49,7 +49,7 @@
     b.onclick = () => { role = label; rEl.querySelectorAll('button').forEach((x) => x._sync()); };
     b._sync(); rEl.appendChild(b);
   });
-  document.getElementById('signinForm').addEventListener('submit', (e) => { e.preventDefault(); location.hash = role.startsWith('A big') ? '#give' : role.startsWith('A pharmacy') ? '#pharmacy' : role.startsWith('I just') ? '#track' : '#home'; });
+  document.getElementById('signinForm').addEventListener('submit', (e) => { e.preventDefault(); location.hash = role.startsWith('A big') ? '#give' : role.startsWith('A pharmacy') ? '#pharmacy' : role.startsWith('A nurse') ? '#register' : role.startsWith('I just') ? '#track' : '#home'; });
 
   // Learn
   chips(document.getElementById('ages'), ['All ages', '9–12', '13–17', 'Parents'], 'All ages');
@@ -132,6 +132,32 @@
   });
   document.getElementById('giveBtn').onclick = (e) => { e.target.textContent = 'Pack given ✓'; e.target.disabled = true; setTimeout(() => { document.getElementById('pResult').hidden = true; }, 1500); };
   document.getElementById('noMatch').onclick = () => { document.getElementById('pResult').hidden = true; alert('Thank you. PadsForHer has been told and will follow up. Do not give pads with this code.'); };
+
+  // Register a girl with no phone: photo stays on this device in the prototype (nothing is uploaded)
+  let photoURL = '';
+  document.getElementById('photoIn').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (photoURL) URL.revokeObjectURL(photoURL); photoURL = URL.createObjectURL(f);
+    const s = document.getElementById('photoSlot'); s.style.backgroundImage = `url(${photoURL})`; document.getElementById('photoLabel').textContent = '';
+  });
+  document.getElementById('regBtn').onclick = () => {
+    if (!document.getElementById('consent').checked) { alert('Please confirm her parent or guardian agreed first.'); return; }
+    const code = 'PFH-' + String(Math.floor(1000 + Math.random() * 9000));
+    document.getElementById('cardCode').textContent = code;
+    const name = document.getElementById('gName').value.trim() || '[HER NAME]';
+    const place = document.getElementById('gPlace').value.trim() || '[COMMUNITY]';
+    document.getElementById('cardWho').textContent = name + ' · ' + place;
+    const cp = document.getElementById('cardPhoto');
+    if (photoURL) { cp.style.backgroundImage = `url(${photoURL})`; cp.style.backgroundSize = 'cover'; cp.textContent = ''; }
+    document.getElementById('regForm').hidden = true; document.getElementById('padCard').hidden = false;
+  };
+  document.getElementById('regAgain').onclick = () => {
+    document.querySelectorAll('#regForm input').forEach((i) => { if (i.type === 'checkbox') i.checked = false; else i.value = ''; });
+    if (photoURL) { URL.revokeObjectURL(photoURL); photoURL = ''; }
+    document.getElementById('photoSlot').style.backgroundImage = ''; document.getElementById('photoLabel').textContent = 'Her photo';
+    const cp = document.getElementById('cardPhoto'); cp.style.backgroundImage = ''; cp.textContent = 'Photo';
+    document.getElementById('padCard').hidden = true; document.getElementById('regForm').hidden = false;
+  };
 
   show();
 })();

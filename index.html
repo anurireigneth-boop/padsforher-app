@@ -176,6 +176,31 @@
 </div>
 </section>
 
+<!-- REGISTER A GIRL WITHOUT A PHONE (nurse, teacher or volunteer) -->
+<section class="screen" id="register" aria-label="Register a girl">
+<div class="wrap rise">
+<div class="row gap10"><a href="#signin" class="back fun" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1420" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="font-size:26px">Register a girl</h1></div>
+<p class="muted">For girls with no phone or money. A nurse, teacher or PadsForHer volunteer fills this in with her.</p>
+<div id="regForm" class="col gap12">
+<div class="row gap12"><label class="photo-slot" id="photoSlot"><span id="photoLabel">Her photo</span><input type="file" accept="image/*" capture="user" id="photoIn" class="sr"></label>
+<div class="col gap6"><button type="button" class="bigbtn" style="height:44px;padding:0 16px;font-size:14px" onclick="document.getElementById('photoIn').click()">Take photo</button><small class="muted">Face only, plain background. Shown to pharmacists at pickup, never to givers.</small></div></div>
+<label class="field">Her full name<input id="gName" placeholder="First and last name"></label>
+<div class="grid2"><label class="field">Age<input inputmode="numeric" placeholder="e.g. 13" style="min-width:0"></label><label class="field">School or community<input id="gPlace" placeholder="e.g. Kajola" style="min-width:0"></label></div>
+<label class="row gap10 small" style="align-items:flex-start;color:#4F3A44"><input type="checkbox" id="consent" style="width:22px;height:22px;margin:0;flex:none;accent-color:#A3184A">Her parent or guardian agreed to this registration and photo.</label>
+<button class="bigbtn signin" id="regBtn">Register and print her pad card</button>
+</div>
+<div id="padCard" class="col gap12" hidden>
+<div class="card col gap12" style="border:2px dashed #A3184A">
+<div class="row gap10"><img src="logo.svg" alt="" width="44" height="44"><span class="col"><b class="h3" style="font-size:18px">PadsForHer pad card</b><small class="muted">Free pads, 1 pack a month</small></span></div>
+<div class="row gap12"><div class="photo-slot small-slot" id="cardPhoto">Photo</div><span class="col gap4"><small class="muted">Pickup code</small><b class="h3" style="font-size:28px;letter-spacing:1px" id="cardCode">PFH-5190</b><small id="cardWho" style="color:#4F3A44"></small></span></div>
+<span class="small" style="color:#4F3A44">Show this card at any PadsForHer pharmacy pad point. Keep it safe; if it is lost, ask your nurse or teacher for a new one.</span>
+</div>
+<button class="bigbtn" onclick="window.print()">Print card</button>
+<button class="bigbtn" id="regAgain" style="background:#fff;color:#2A1420;border:1px solid #F1D9E1">Register another girl</button>
+</div>
+</div>
+</section>
+
 <nav class="tabbar" aria-label="Main">
 <a href="#home" data-tab="home" data-tint="#F28AA8"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>Home</a>
 <a href="#circle" data-tab="circle" data-tint="#FFC56B"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="10" r="2.5"/><path d="M3 20c0-4 2.5-7 5-7s5 3 5 7"/><path d="M12.5 20c0-3 1.6-5.5 3.5-5.5S19.5 17 19.5 20"/></svg></span>Circle</a>
