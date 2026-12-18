@@ -19,7 +19,7 @@ It's plain HTML, CSS and JavaScript with no build step. Open `index.html` in a b
 
 ## Still to fill in
 
-`[NURSE NAME]` and `[DATE]` are placeholders. A pack is ₦1,000. All names, requests and figures in the prototype are sample data.
+`[NURSE NAME]` and `[DATE]` are placeholders. A pack is ₦1,200. All names, requests and figures in the prototype are sample data.
 
 ---
 PadsForHer Initiative · https://padsforher.org/
