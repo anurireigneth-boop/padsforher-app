@@ -3,9 +3,11 @@
   const screens = ['signin', 'home', 'learn', 'track', 'circle', 'give', 'points'];
   const tabOf = { signin: '', home: 'home', learn: 'learn', track: 'track', circle: 'circle', give: 'circle', points: 'circle' };
 
+  let current = null, lastScreen = null;
   function show() {
     const id = screens.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'signin';
     document.body.classList.toggle('noTabs', id === 'signin');
+    if (id !== current) { lastScreen = current; current = id; }
     document.querySelectorAll('.screen').forEach((s) => {
       const on = s.id === id;
       s.classList.toggle('on', on);
@@ -103,6 +105,9 @@
     b.onclick = () => { if (b.classList.contains('done')) return; b.classList.add('done'); b.textContent = 'Sent'; helped++; document.getElementById('helped').textContent = helped; };
     row.appendChild(b); aEl.appendChild(row);
   });
+
+  // Back goes to the screen she came from (falls back to the circle)
+  document.getElementById('backBtn').addEventListener('click', (e) => { e.preventDefault(); location.hash = '#' + (lastScreen && lastScreen !== 'points' ? lastScreen : 'circle'); });
 
   // Pharmacy pad points (pads, not cash)
   const pts = [['[PHARMACY NAME], Kajola', '1.2 km · open till 8pm', 32, 'PadsForHer'], ['[PHARMACY NAME], Oke-Aro', '2.6 km · open till 9pm', 7, '[SPONSOR]'], ['[PHARMACY NAME], Akure South', '3.9 km · open 24 hours', 18, '[SPONSOR]']];

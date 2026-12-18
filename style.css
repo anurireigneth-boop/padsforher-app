@@ -79,3 +79,4 @@ small{font-size:12px}
 .bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px) rotate(2deg)}}
 body.noTabs .tabbar{display:none}
 @media (prefers-reduced-motion:reduce){.bob{animation:none}}
+.back{width:44px;height:44px;flex:none;border-radius:22px;background:#fff;border:1px solid #F1D9E1;display:flex;align-items:center;justify-content:center}
