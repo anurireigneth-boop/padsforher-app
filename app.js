@@ -101,7 +101,7 @@
   asks.forEach(([who, meta]) => {
     const row = document.createElement('div'); row.className = 'ask';
     row.innerHTML = `<span class="col gap4" style="flex:1;min-width:0"><b style="font-size:15px">${who}</b><small class="muted">${meta}</small></span>`;
-    const b = document.createElement('button'); b.className = 'pay'; b.textContent = 'Send';
+    const b = document.createElement('button'); b.className = 'pay'; b.textContent = 'Send ₦1k';
     b.onclick = () => { if (b.classList.contains('done')) return; b.classList.add('done'); b.textContent = 'Sent'; helped++; document.getElementById('helped').textContent = helped; };
     row.appendChild(b); aEl.appendChild(row);
   });
