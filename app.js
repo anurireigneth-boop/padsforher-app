@@ -1,10 +1,11 @@
 // PadsForHer prototype: hash routing and the interactive bits. No data leaves the page.
 (function () {
-  const screens = ['home', 'learn', 'track', 'circle', 'give', 'points'];
-  const tabOf = { home: 'home', learn: 'learn', track: 'track', circle: 'circle', give: 'circle', points: 'circle' };
+  const screens = ['signin', 'home', 'learn', 'track', 'circle', 'give', 'points'];
+  const tabOf = { signin: '', home: 'home', learn: 'learn', track: 'track', circle: 'circle', give: 'circle', points: 'circle' };
 
   function show() {
-    const id = screens.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+    const id = screens.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'signin';
+    document.body.classList.toggle('noTabs', id === 'signin');
     document.querySelectorAll('.screen').forEach((s) => {
       const on = s.id === id;
       s.classList.toggle('on', on);
@@ -35,6 +36,17 @@
       b._sync = sync; sync(); el.appendChild(b);
     });
   }
+
+  // Sign in (prototype: no account check yet)
+  const tints = { 'A girl who needs support': '#FBE3EA', 'A big sister who wants to give': '#FFE6BF', 'A pharmacy or sponsor': '#D9F2E4' };
+  const rEl = document.getElementById('roles'); let role = 'A girl who needs support';
+  Object.keys(tints).forEach((label) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'role fun'; b.textContent = label;
+    b._sync = () => { const on = role === label; b.style.background = on ? tints[label] : '#fff'; b.style.borderColor = on ? '#A3184A' : '#F1D9E1'; b.setAttribute('aria-pressed', on); };
+    b.onclick = () => { role = label; rEl.querySelectorAll('button').forEach((x) => x._sync()); };
+    b._sync(); rEl.appendChild(b);
+  });
+  document.getElementById('signinForm').addEventListener('submit', (e) => { e.preventDefault(); location.hash = role.startsWith('A big') ? '#give' : role.startsWith('A pharmacy') ? '#points' : '#home'; });
 
   // Learn
   chips(document.getElementById('ages'), ['All ages', '9–12', '13–17', 'Parents'], 'All ages');
