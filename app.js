@@ -38,7 +38,7 @@
   }
 
   // Sign in (prototype: no account check yet)
-  const tints = { 'A girl who needs support': '#FBE3EA', 'A big sister who wants to give': '#FFE6BF', 'A pharmacy or sponsor': '#D9F2E4' };
+  const tints = { 'A girl who needs support': '#FBE3EA', 'A big sis or big bro who wants to give': '#FFE6BF', 'A pharmacy or sponsor': '#D9F2E4' };
   const rEl = document.getElementById('roles'); let role = 'A girl who needs support';
   Object.keys(tints).forEach((label) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'role fun'; b.textContent = label;
@@ -94,13 +94,13 @@
 
   // Pad circle: give
   let helped = 4;
-  const asks = [['Girl, 13', 'Kajola · 1 pack · asked 2h ago'], ['Girl, 15', 'Akure South · 1 pack · asked today'], ['Girl, 11', 'Kajola · first period · asked today']];
+  const asks = [['Girl, 13', 'Kajola · 1 pack · asked 2h ago'], ['Girl, 15', 'Akure South · 1 pack · asked today'], ['Girl, 11', 'Kajola · first period · asked today'], ['Girl, 14', 'Oke-Aro · 1 pack · asked yesterday'], ['Girl, 16', 'Akure South · 1 pack · asked yesterday']];
   const aEl = document.getElementById('asks');
   asks.forEach(([who, meta]) => {
     const row = document.createElement('div'); row.className = 'ask';
     row.innerHTML = `<span class="col gap4" style="flex:1;min-width:0"><b style="font-size:15px">${who}</b><small class="muted">${meta}</small></span>`;
-    const b = document.createElement('button'); b.className = 'pay'; b.textContent = 'Send ₦ for pads';
-    b.onclick = () => { if (b.classList.contains('done')) return; b.classList.add('done'); b.textContent = 'Sent'; helped++; document.getElementById('helped').textContent = helped + ' girls'; };
+    const b = document.createElement('button'); b.className = 'pay'; b.textContent = 'Send';
+    b.onclick = () => { if (b.classList.contains('done')) return; b.classList.add('done'); b.textContent = 'Sent'; helped++; document.getElementById('helped').textContent = helped; };
     row.appendChild(b); aEl.appendChild(row);
   });
 
