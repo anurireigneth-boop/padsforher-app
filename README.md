@@ -13,6 +13,8 @@ A clickable prototype of the PadsForHer Initiative app, designed by Anuri Reigne
   - *I need pads*: a girl asks for pad money once a month and adds her bank account, which only PadsForHer sees.
   - *I can give*: an older girl ("big sister") sends pad money through PadsForHer. Neither girl sees the other's name, number or account.
 
+**Live:** https://padsforher-app.vercel.app/
+
 ## Run it
 
 It's plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browser, or deploy the folder to Vercel or GitHub Pages as a static site.
