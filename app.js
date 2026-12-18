@@ -41,7 +41,7 @@
   }
 
   // Sign in (prototype: no account check yet)
-  const tints = { 'A girl who needs support': '#FBE3EA', 'A big sis or big bro who wants to give': '#FFE6BF', 'A pharmacy or sponsor': '#D9F2E4' };
+  const tints = { 'A girl who needs support': '#FBE3EA', 'I just want to track my period': '#ECE4FC', 'A big sis or big bro who wants to give': '#FFE6BF', 'A pharmacy or sponsor': '#D9F2E4' };
   const rEl = document.getElementById('roles'); let role = 'A girl who needs support';
   Object.keys(tints).forEach((label) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'role fun'; b.textContent = label;
@@ -49,7 +49,7 @@
     b.onclick = () => { role = label; rEl.querySelectorAll('button').forEach((x) => x._sync()); };
     b._sync(); rEl.appendChild(b);
   });
-  document.getElementById('signinForm').addEventListener('submit', (e) => { e.preventDefault(); location.hash = role.startsWith('A big') ? '#give' : role.startsWith('A pharmacy') ? '#points' : '#home'; });
+  document.getElementById('signinForm').addEventListener('submit', (e) => { e.preventDefault(); location.hash = role.startsWith('A big') ? '#give' : role.startsWith('A pharmacy') ? '#points' : role.startsWith('I just') ? '#track' : '#home'; });
 
   // Learn
   chips(document.getElementById('ages'), ['All ages', '9–12', '13–17', 'Parents'], 'All ages');
