@@ -80,3 +80,17 @@ small{font-size:12px}
 body.noTabs .tabbar{display:none}
 @media (prefers-reduced-motion:reduce){.bob{animation:none}}
 .back{width:44px;height:44px;flex:none;border-radius:22px;background:#fff;border:1px solid #F1D9E1;display:flex;align-items:center;justify-content:center}
+.screen.cover{position:relative;background:#A3184A;color:#fff;min-height:100vh;padding:0;overflow:hidden;align-items:center;justify-content:center;text-align:center}
+.screen.cover.on{display:flex}
+@media (min-width:600px){.screen.cover{min-height:844px}}
+.cover-bg{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 32px}
+.logoBtn{width:220px;height:220px;border-radius:110px;background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.logoBtn:hover{transform:scale(1.06) rotate(-3deg)}.logoBtn:active{transform:scale(.94)}
+.pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}70%{box-shadow:0 0 0 26px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.cover-title{font-size:40px;font-weight:800;line-height:1}
+.cover-sub{font-size:16px;color:#FBE3EA}
+.cover-hint{font-size:13px;font-weight:600;opacity:.85}
+.powered{position:absolute;left:0;right:0;bottom:36px;font-size:13px;color:#FBE3EA}.powered b{color:#fff}
+body.coverOn .foot{display:none}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}.logoBtn{transition:none}}

@@ -1,12 +1,13 @@
 // PadsForHer prototype: hash routing and the interactive bits. No data leaves the page.
 (function () {
-  const screens = ['signin', 'home', 'learn', 'track', 'circle', 'give', 'points'];
-  const tabOf = { signin: '', home: 'home', learn: 'learn', track: 'track', circle: 'circle', give: 'circle', points: 'circle' };
+  const screens = ['cover', 'signin', 'home', 'learn', 'track', 'circle', 'give', 'points'];
+  const tabOf = { cover: '', signin: '', home: 'home', learn: 'learn', track: 'track', circle: 'circle', give: 'circle', points: 'circle' };
 
   let current = null, lastScreen = null;
   function show() {
-    const id = screens.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'signin';
-    document.body.classList.toggle('noTabs', id === 'signin');
+    const id = screens.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'cover';
+    document.body.classList.toggle('noTabs', id === 'signin' || id === 'cover');
+    document.body.classList.toggle('coverOn', id === 'cover');
     if (id !== current) { lastScreen = current; current = id; }
     document.querySelectorAll('.screen').forEach((s) => {
       const on = s.id === id;
