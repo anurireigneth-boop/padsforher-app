@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 120 120" role="img" aria-label="PadsForHer logo: a big sister hugging her little sister">
+<defs><clipPath id="pfhClip"><circle cx="60" cy="60" r="58"></circle></clipPath></defs>
+<circle cx="60" cy="60" r="58" fill="#FBE3EA"></circle>
+<g clip-path="url(#pfhClip)">
+<path d="M24 122c0-36 10-52 26-52s26 16 26 52z" fill="#A3184A"></path>
+<rect x="45" y="56" width="10" height="14" rx="4" fill="#6B3E26"></rect>
+<circle cx="50" cy="38" r="23" fill="#1E120C"></circle>
+<circle cx="50" cy="46" r="14.5" fill="#6B3E26"></circle>
+<path d="M43 45q2.5-2.5 5 0M53 45q2.5-2.5 5 0" stroke="#1E120C" stroke-width="1.8" fill="none" stroke-linecap="round"></path>
+<path d="M45.5 51.5q4.5 4 9 0" stroke="#1E120C" stroke-width="1.8" fill="none" stroke-linecap="round"></path>
+<circle cx="42.5" cy="50" r="2.4" fill="#C2185B" opacity=".55"></circle>
+<circle cx="58" cy="50" r="2.4" fill="#C2185B" opacity=".55"></circle>
+<path d="M62 122c0-28 6-38 16-38s16 10 16 38z" fill="#F28AA8"></path>
+<rect x="74" y="74" width="8" height="12" rx="3" fill="#4A2A1A"></rect>
+<circle cx="66.5" cy="55" r="7" fill="#1E120C"></circle>
+<circle cx="89.5" cy="55" r="7" fill="#1E120C"></circle>
+<circle cx="78" cy="64" r="12.5" fill="#1E120C"></circle>
+<circle cx="78" cy="68" r="10.5" fill="#4A2A1A"></circle>
+<path d="M72.5 67.5q2-2 4 0M79.5 67.5q2-2 4 0" stroke="#1E120C" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+<path d="M74.5 72.5q3.5 3 7 0" stroke="#1E120C" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+<path d="M68 99c-7 3-15 3-21-1" stroke="#4A2A1A" stroke-width="6" fill="none" stroke-linecap="round"></path>
+<path d="M66 80c8-4 20-2 25 9" stroke="#6B3E26" stroke-width="7" fill="none" stroke-linecap="round"></path>
+<circle cx="91.5" cy="90" r="4.2" fill="#6B3E26"></circle>
+</g>
+<path d="M90 26c2.2-3.6 7.8-3.6 8 1 .3-4.6 5.8-4.6 8-1 2 3.4-1.4 7-8 11-6.6-4-10-7.6-8-11z" fill="#A3184A"></path>
+</svg>
