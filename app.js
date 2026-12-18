@@ -1,12 +1,12 @@
 // PadsForHer prototype: hash routing and the interactive bits. No data leaves the page.
 (function () {
-  const screens = ['cover', 'signin', 'home', 'learn', 'track', 'circle', 'give', 'points'];
-  const tabOf = { cover: '', signin: '', home: 'home', learn: 'learn', track: 'track', circle: 'circle', give: 'circle', points: 'circle' };
+  const screens = ['cover', 'signin', 'home', 'learn', 'track', 'circle', 'give', 'points', 'pharmacy'];
+  const tabOf = { cover: '', signin: '', home: 'home', learn: 'learn', track: 'track', circle: 'circle', give: 'circle', points: 'circle', pharmacy: '' };
 
   let current = null, lastScreen = null;
   function show() {
     const id = screens.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'cover';
-    document.body.classList.toggle('noTabs', id === 'signin' || id === 'cover');
+    document.body.classList.toggle('noTabs', id === 'signin' || id === 'cover' || id === 'pharmacy');
     document.body.classList.toggle('coverOn', id === 'cover');
     if (id !== current) { lastScreen = current; current = id; }
     document.querySelectorAll('.screen').forEach((s) => {
@@ -49,7 +49,7 @@
     b.onclick = () => { role = label; rEl.querySelectorAll('button').forEach((x) => x._sync()); };
     b._sync(); rEl.appendChild(b);
   });
-  document.getElementById('signinForm').addEventListener('submit', (e) => { e.preventDefault(); location.hash = role.startsWith('A big') ? '#give' : role.startsWith('A pharmacy') ? '#points' : role.startsWith('I just') ? '#track' : '#home'; });
+  document.getElementById('signinForm').addEventListener('submit', (e) => { e.preventDefault(); location.hash = role.startsWith('A big') ? '#give' : role.startsWith('A pharmacy') ? '#pharmacy' : role.startsWith('I just') ? '#track' : '#home'; });
 
   // Learn
   chips(document.getElementById('ages'), ['All ages', '9–12', '13–17', 'Parents'], 'All ages');
@@ -121,6 +121,17 @@
     b.onclick = () => { if (b.disabled) return; packs += 10; c.querySelector('.barw').innerHTML = bar(packs); c.querySelector('.left').textContent = packs + ' packs left · ' + sponsor; b.textContent = 'Thank you!'; b.disabled = true; };
     c.lastElementChild.appendChild(b); pEl.appendChild(c);
   });
+
+  // Pharmacy pickup check (sample data; the real photo comes from verification and is never stored on the pharmacy's phone)
+  let hideTimer;
+  document.getElementById('checkForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const r = document.getElementById('pResult'); r.hidden = false;
+    const g = document.getElementById('giveBtn'); g.disabled = false; g.textContent = 'Matches · give 1 pack';
+    clearTimeout(hideTimer); hideTimer = setTimeout(() => { r.hidden = true; }, 120000);
+  });
+  document.getElementById('giveBtn').onclick = (e) => { e.target.textContent = 'Pack given ✓'; e.target.disabled = true; setTimeout(() => { document.getElementById('pResult').hidden = true; }, 1500); };
+  document.getElementById('noMatch').onclick = () => { document.getElementById('pResult').hidden = true; alert('Thank you. PadsForHer has been told and will follow up. Do not give pads with this code.'); };
 
   show();
 })();

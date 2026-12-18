@@ -151,9 +151,28 @@
 <div class="wrap rise">
 <div class="col gap4"><div class="row gap10"><a href="#circle" class="back fun" id="backBtn" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1420" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="font-size:26px">Pharmacy pad points</h1></div>
 <p class="muted">Free pads waiting at pharmacies near you. Show your code, take 1 pack a month.</p></div>
-<div class="darkbar tall" style="background:#A3184A"><span class="col"><small>Your pickup code</small><b class="h3" style="font-size:24px;letter-spacing:1px">PFH-4827</b></span><small class="right">Works at any<br>pad point</small></div>
+<div class="darkbar tall" style="background:#A3184A"><span class="col"><small>Your pickup code</small><b class="h3" style="font-size:24px;letter-spacing:1px">PFH-4827</b></span><small class="right">The pharmacist checks<br>your photo</small></div>
 <div class="col gap10" id="points-list"></div>
 <div class="note amber small"><b>Powered by PadsForHer and sponsors.</b> Anyone can donate pads straight to a pharmacy in the app. Want your brand on a pad point? [SPONSOR CONTACT]</div>
+</div>
+</section>
+
+<!-- PHARMACY: PICKUP CHECK -->
+<section class="screen" id="pharmacy" aria-label="Pharmacy pickup check" style="background:#F3FAF6;min-height:100vh">
+<div class="wrap rise">
+<div class="row gap10"><img src="logo.svg" alt="" width="40" height="40"><span class="col"><small class="ok strong">[PHARMACY NAME] · Pad point</small><h1 style="font-size:26px">Pickup check</h1></span></div>
+<p style="color:#4F3A44">Type the girl's code. Give pads only if the photo matches the girl in front of you.</p>
+<form class="row gap8" id="checkForm"><input id="pcode" value="PFH-4827" aria-label="Pickup code" class="pcode"><button class="bigbtn" style="background:#1F6B4A;padding:0 18px">Check</button></form>
+<div id="pResult" class="col gap10" hidden>
+<div class="card col gap10" style="align-items:center;text-align:center;border-color:#CFE6D9">
+<div class="photo"><svg width="110" height="110" viewBox="0 0 110 110" role="img" aria-label="Verified photo placeholder"><circle cx="55" cy="42" r="22" fill="#9CC9B2"/><path d="M15 110c0-24 18-40 40-40s40 16 40 40z" fill="#9CC9B2"/></svg></div>
+<b class="h3 big">Girl, 13</b>
+<small style="color:#4F3A44">Photo taken by [SCHOOL NURSE], [SCHOOL NAME] · [DATE]</small>
+<span class="badge-ok" style="align-self:center">✓ 1 pack due for December</span>
+</div>
+<div class="grid2"><button class="bigbtn" id="giveBtn" style="background:#1F6B4A;height:56px">Matches · give 1 pack</button><button class="bigbtn" id="noMatch" style="background:#fff;color:#A3261B;border:2px solid #C0392B;height:56px">Doesn't match</button></div>
+</div>
+<div class="note amber small"><b>Protect her privacy.</b> The photo shows only while you check, then disappears. Never copy, screenshot or share it. "Doesn't match" alerts PadsForHer, not the girl.</div>
 </div>
 </section>
 

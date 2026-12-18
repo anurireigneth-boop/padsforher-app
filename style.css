@@ -94,3 +94,5 @@ body.noTabs .tabbar{display:none}
 .powered{position:absolute;left:0;right:0;bottom:36px;font-size:13px;color:#FBE3EA}.powered b{color:#fff}
 body.coverOn .foot{display:none}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}.logoBtn{transition:none}}
+.pcode{flex:1;min-width:0;height:52px;border-radius:14px;border:2px solid #1F6B4A;padding:0 14px;font:800 20px "Bricolage Grotesque",sans-serif;letter-spacing:1px;background:#fff;color:#2A1420}
+.photo{width:150px;height:150px;border-radius:75px;background:#E3F2EA;display:flex;align-items:center;justify-content:center;overflow:hidden}
