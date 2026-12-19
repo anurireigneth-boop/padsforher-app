@@ -41,11 +41,11 @@
   }
 
   // Sign in (prototype: no account check yet)
-  const tints = { 'A girl who needs support': '#FBE3EA', 'I just want to track my period': '#ECE4FC', 'A big sis or big bro who wants to give': '#FFE6BF', 'A pharmacy or sponsor': '#D9F2E4', 'A nurse, teacher or volunteer': '#FFF0D9' };
+  const tints = { 'A girl who needs support': '#FBE3F1', 'I just want to track my period': '#ECE8FF', 'A big sis or big bro who wants to give': '#FFE6BF', 'A pharmacy or sponsor': '#D9F2E4', 'A nurse, teacher or volunteer': '#FFF0D9' };
   const rEl = document.getElementById('roles'); let role = 'A girl who needs support';
   Object.keys(tints).forEach((label) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'role fun'; b.textContent = label;
-    b._sync = () => { const on = role === label; b.style.background = on ? tints[label] : '#fff'; b.style.borderColor = on ? '#A3184A' : '#F1D9E1'; b.setAttribute('aria-pressed', on); };
+    b._sync = () => { const on = role === label; b.style.background = on ? tints[label] : '#fff'; b.style.borderColor = on ? '#32339F' : '#E2E0F7'; b.setAttribute('aria-pressed', on); };
     b.onclick = () => { role = label; rEl.querySelectorAll('button').forEach((x) => x._sync()); };
     b._sync(); rEl.appendChild(b);
   });
@@ -54,11 +54,11 @@
   // Learn
   chips(document.getElementById('ages'), ['All ages', '9–12', '13–17', 'Parents'], 'All ages');
   const topics = [
-    ['1', 'Your first period', '6 short reads · audio in Yoruba, Igbo, Hausa', '#FBE3EA', '#A3184A'],
+    ['1', 'Your first period', '6 short reads · audio in Yoruba, Igbo, Hausa', '#FBE3F1', '#32339F'],
     ['2', 'Pads: how to use and dispose', '4 reads · 1 video', '#FFF0D9', '#9A5B00'],
     ['3', 'Cramps and pain', 'When it is normal, when to see a nurse', '#E3F2EA', '#1F6B4A'],
     ['4', 'Myths and facts', '12 myths answered', '#ECE6FA', '#5B2A86'],
-    ['5', 'Body changes', 'Puberty, explained simply', '#FBE3EA', '#A3184A'],
+    ['5', 'Body changes', 'Puberty, explained simply', '#FBE3F1', '#32339F'],
     ['6', 'Staying safe', 'Your body is yours · who to tell', '#E3F2EA', '#1F6B4A']
   ];
   const tEl = document.getElementById('topics');
@@ -66,7 +66,7 @@
     tEl.innerHTML = '';
     topics.filter((t) => !q || (t[1] + ' ' + t[2]).toLowerCase().includes(q)).forEach(([n, title, meta, tint, ink]) => {
       const a = document.createElement('a'); a.href = '#learn'; a.className = 'topic fun';
-      a.innerHTML = `<span class="num" style="background:${tint};color:${ink}">${n}</span><span class="col gap4" style="flex:1;min-width:0"><b style="font-size:15px">${title}</b><small class="muted">${meta}</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B5560" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
+      a.innerHTML = `<span class="num" style="background:${tint};color:${ink}">${n}</span><span class="col gap4" style="flex:1;min-width:0"><b style="font-size:15px">${title}</b><small class="muted">${meta}</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5A80" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
       tEl.appendChild(a);
     });
   }
@@ -115,7 +115,7 @@
   const pEl = document.getElementById('points-list');
   pts.forEach(([name, meta, packs, sponsor]) => {
     const c = document.createElement('div'); c.className = 'card col gap8';
-    const bar = (n) => `<div style="height:8px;border-radius:4px;background:#F6D5DF;overflow:hidden"><div style="height:8px;width:${Math.min(100, n * 2)}%;background:${n < 10 ? '#D9573E' : '#1F6B4A'}"></div></div>`;
+    const bar = (n) => `<div style="height:8px;border-radius:4px;background:#E3E1FB;overflow:hidden"><div style="height:8px;width:${Math.min(100, n * 2)}%;background:${n < 10 ? '#D9573E' : '#1F6B4A'}"></div></div>`;
     c.innerHTML = `<div class="row between gap8"><span class="col gap4"><b style="font-size:15px">${name}</b><small class="muted">${meta}</small></span><span class="badge-ok" style="white-space:nowrap">✓ Verified</span></div><div class="barw">${bar(packs)}</div><div class="row between"><small class="strong left">${packs} packs left · ${sponsor}</small></div>`;
     const b = document.createElement('button'); b.className = 'pay bigbtn'; b.style.cssText = 'height:36px;padding:0 12px;font-size:12px;border-radius:10px'; b.textContent = 'Donate 10 packs';
     b.onclick = () => { if (b.disabled) return; packs += 10; c.querySelector('.barw').innerHTML = bar(packs); c.querySelector('.left').textContent = packs + ' packs left · ' + sponsor; b.textContent = 'Thank you!'; b.disabled = true; };

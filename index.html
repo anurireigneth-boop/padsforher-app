@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PadsForHer: learn, track, pad circle</title>
 <meta name="description" content="PadsForHer app prototype: verified period information, a private period tracker and the Pad circle, where big sisters send pad money to girls who need it.">
-<meta name="theme-color" content="#A3184A">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#32339F">
+<link rel="icon" href="pfh-logo-navy.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -16,10 +16,10 @@
 
 <!-- COVER -->
 <section class="screen cover" id="cover" aria-label="PadsForHer">
-<svg class="cover-bg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="340" cy="90" r="120" fill="#C2185B" opacity=".55"/><circle cx="30" cy="760" r="150" fill="#7A1238" opacity=".6"/><circle cx="70" cy="150" r="10" fill="#F6D5DF" opacity=".7"/><circle cx="330" cy="640" r="7" fill="#FFC56B"/><circle cx="300" cy="300" r="5" fill="#F6D5DF" opacity=".8"/><circle cx="60" cy="560" r="6" fill="#7FD1A8"/></svg>
+<svg class="cover-bg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="340" cy="90" r="120" fill="#D83C8D" opacity=".55"/><circle cx="30" cy="760" r="150" fill="#1F1A6E" opacity=".6"/><circle cx="70" cy="150" r="10" fill="#E3E1FB" opacity=".7"/><circle cx="330" cy="640" r="7" fill="#FFC56B"/><circle cx="300" cy="300" r="5" fill="#E3E1FB" opacity=".8"/><circle cx="60" cy="560" r="6" fill="#7FD1A8"/></svg>
 <div class="cover-in rise">
-<a href="#signin" class="logoBtn pulse" aria-label="Open PadsForHer"><img src="logo.svg" alt="PadsForHer logo: a big sister hugging her little sister" width="200" height="200"></a>
-<h1 class="cover-title">PadsForHer</h1>
+<a href="#signin" class="logoBtn pulse" aria-label="Open the PadsForHer app"><img src="pfh-logo-white.png" alt="Pads for Her Initiative" class="cover-logo"></a>
+<img src="logo.svg" alt="A big sister hugging her little sister" class="sis">
 <p class="cover-sub">Big sis &amp; big bro have your back</p>
 <span class="cover-hint">Tap the logo to open</span>
 </div>
@@ -30,7 +30,7 @@
 <section class="screen" id="signin" aria-label="Sign in">
 <div class="wrap rise" style="padding:40px 24px 24px">
 <div class="col gap10" style="align-items:center;text-align:center">
-<img src="logo.svg" alt="PadsForHer logo: a big sister hugging her little sister" width="120" height="120" class="bob">
+<img src="pfh-logo-navy.png" alt="Pads for Her Initiative" class="bob" style="height:96px;width:auto">
 <h1>Welcome to PadsForHer</h1>
 <p class="muted">Learn, track your period and get pads from the circle.</p>
 </div>
@@ -40,7 +40,7 @@
 <label class="field">4-digit PIN<input type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="current-password" style="letter-spacing:4px"></label>
 <button class="bigbtn signin fun" type="submit">Sign in</button>
 </form>
-<p class="small" style="text-align:center;color:#4F3A44">New here? <a href="#signin" class="berrytext strong u">Join with your verification code</a></p>
+<p class="small" style="text-align:center;color:#48446E">New here? <a href="#signin" class="berrytext strong u">Join with your verification code</a></p>
 </div>
 </section>
 
@@ -48,7 +48,7 @@
 <section class="screen" id="home" aria-label="Home">
 <div class="wrap rise">
 <header class="row between">
-<div class="row gap8"><img src="logo.svg" alt="PadsForHer logo: a big sister hugging her little sister" width="48" height="48"><span class="col tight"><b class="brand">PadsForHer</b><small class="muted">Big sis &amp; big bro have your back</small></span></div>
+<div class="col gap4"><img src="pfh-logo-navy.png" alt="Pads for Her Initiative" class="pfh-logo"><small class="muted">Big sis &amp; big bro have your back</small></div>
 <button class="avatar" aria-label="Profile and settings">A</button>
 </header>
 <h1>Good evening, Ada</h1>
@@ -61,7 +61,7 @@
 <div class="grid3">
 <a href="#circle" class="tile fun" style="background:#FFE6BF;rotate:-1deg"><span class="chip-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="10" r="2.5"/><path d="M3 20c0-4 2.5-7 5-7s5 3 5 7"/><path d="M12.5 20c0-3 1.6-5.5 3.5-5.5S19.5 17 19.5 20"/></svg></span><b>Pad circle</b><small class="muted">Ask or give pads</small></a>
 <a href="#learn" class="tile fun" style="background:#D9F2E4;rotate:-1.5deg"><span class="chip-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="m9 10 2 2 4-4"/></svg></span><b>Learn</b><small class="muted">Checked by nurses</small></a>
-<a href="#track" class="tile fun" style="background:#ECE4FC;rotate:1deg"><span class="chip-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A3184A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><circle cx="12" cy="15" r="2"/></svg></span><b>Track</b><small class="muted">Know when it comes</small></a>
+<a href="#track" class="tile fun" style="background:#ECE8FF;rotate:1deg"><span class="chip-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#32339F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><circle cx="12" cy="15" r="2"/></svg></span><b>Track</b><small class="muted">Know when it comes</small></a>
 </div>
 </div>
 <a href="#learn" class="card fun col gap8">
@@ -76,9 +76,9 @@
 <!-- LEARN -->
 <section class="screen" id="learn" aria-label="Learn">
 <div class="wrap rise">
-<div class="col gap6"><div class="row gap10"><img src="logo.svg" alt="" width="36" height="36"><h1>Learn</h1></div>
+<div class="col gap6"><div class="row gap10"><img src="pfh-logo-navy.png" alt="" class="pfh-mini"><h1>Learn</h1></div>
 <p class="muted">Every page is checked by a nurse or doctor before it goes in the app.</p></div>
-<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5560" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Search</span><input id="q" placeholder="Search: cramps, first period, pads…"></label>
+<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5A80" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Search</span><input id="q" placeholder="Search: cramps, first period, pads…"></label>
 <div class="row wrapx gap8" id="ages"></div>
 <div class="col gap10" id="topics"></div>
 <p class="ok small strong">✓ Reviewed by [NURSE NAME], [DATE] · Works offline</p>
@@ -88,7 +88,7 @@
 <!-- TRACK -->
 <section class="screen" id="track" aria-label="Period tracker">
 <div class="wrap rise">
-<div class="col gap4"><div class="row gap10"><img src="logo.svg" alt="" width="36" height="36"><h1>My period</h1></div>
+<div class="col gap4"><div class="row gap10"><img src="pfh-logo-navy.png" alt="" class="pfh-mini"><h1>My period</h1></div>
 <p class="muted">Private to you. Locked with your PIN.</p></div>
 <div class="grid2">
 <div class="stat berry"><small>Today</small><b class="h3">Day 3 of 5</b></div>
@@ -111,7 +111,7 @@
 <!-- CIRCLE: ASK -->
 <section class="screen" id="circle" aria-label="Pad circle: ask for pads">
 <div class="wrap rise">
-<div class="col gap4"><div class="row gap10"><img src="logo.svg" alt="" width="36" height="36"><h1>Please, I need pads</h1></div>
+<div class="col gap4"><div class="row gap10"><img src="pfh-logo-navy.png" alt="" class="pfh-mini"><h1>Please, I need pads</h1></div>
 <p class="muted">Ask once a month. A sister in the circle sends pad money to your account.</p></div>
 <div class="seg"><a href="#circle" class="on">I need pads</a><a href="#give">I can give</a></div>
 <form class="card col gap12" id="askForm" onsubmit="return false">
@@ -135,9 +135,9 @@
 <!-- CIRCLE: GIVE -->
 <section class="screen" id="give" aria-label="Pad circle: give pads">
 <div class="wrap rise">
-<div class="col gap4"><div class="row gap10"><img src="logo.svg" alt="" width="36" height="36"><h1>Who needs pads</h1></div>
+<div class="col gap4"><div class="row gap10"><img src="pfh-logo-navy.png" alt="" class="pfh-mini"><h1>Who needs pads</h1></div>
 <p class="muted">Big sis or big bro, these are the girls near you who need pads this month. Tap to send.</p></div>
-<div class="col gap10"><div class="row between"><h2>Girls asking near you</h2><span class="badge-ok" style="background:#2A1420;color:#fff">You helped <span id="helped">4</span></span></div><div class="col gap10" id="asks"></div></div>
+<div class="col gap10"><div class="row between"><h2>Girls asking near you</h2><span class="badge-ok" style="background:#1E1650;color:#fff">You helped <span id="helped">4</span></span></div><div class="col gap10" id="asks"></div></div>
 <div class="note green small">Every girl is verified. You only see her age and area, and your money goes through PadsForHer.</div>
 <div class="col gap8"><h2>Other ways to give</h2><div class="grid2">
 <a href="#points" class="tile fun" style="background:#FFE6BF;rotate:-1deg;gap:4px"><b>Stock a pharmacy</b><small>Fill a pad point near you</small></a>
@@ -149,9 +149,9 @@
 <!-- PHARMACY PAD POINTS -->
 <section class="screen" id="points" aria-label="Pharmacy pad points">
 <div class="wrap rise">
-<div class="col gap4"><div class="row gap10"><a href="#circle" class="back fun" id="backBtn" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1420" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="font-size:26px">Pharmacy pad points</h1></div>
+<div class="col gap4"><div class="row gap10"><a href="#circle" class="back fun" id="backBtn" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E1650" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="font-size:26px">Pharmacy pad points</h1></div>
 <p class="muted">Free pads waiting at pharmacies near you. Show your code, take 1 pack a month.</p></div>
-<div class="darkbar tall" style="background:#A3184A"><span class="col"><small>Your pickup code</small><b class="h3" style="font-size:24px;letter-spacing:1px">PFH-4827</b></span><small class="right">The pharmacist checks<br>your photo</small></div>
+<div class="darkbar tall" style="background:#32339F"><span class="col"><small>Your pickup code</small><b class="h3" style="font-size:24px;letter-spacing:1px">PFH-4827</b></span><small class="right">The pharmacist checks<br>your photo</small></div>
 <div class="col gap10" id="points-list"></div>
 <div class="note amber small"><b>Powered by PadsForHer and sponsors.</b> Anyone can donate pads straight to a pharmacy in the app. Want your brand on a pad point? [SPONSOR CONTACT]</div>
 </div>
@@ -160,14 +160,14 @@
 <!-- PHARMACY: PICKUP CHECK -->
 <section class="screen" id="pharmacy" aria-label="Pharmacy pickup check" style="background:#F3FAF6;min-height:100vh">
 <div class="wrap rise">
-<div class="row gap10"><img src="logo.svg" alt="" width="40" height="40"><span class="col"><small class="ok strong">[PHARMACY NAME] · Pad point</small><h1 style="font-size:26px">Pickup check</h1></span></div>
-<p style="color:#4F3A44">Type the girl's code. Give pads only if the photo matches the girl in front of you.</p>
+<div class="row gap10"><img src="pfh-logo-navy.png" alt="" class="pfh-mini"><span class="col"><small class="ok strong">[PHARMACY NAME] · Pad point</small><h1 style="font-size:26px">Pickup check</h1></span></div>
+<p style="color:#48446E">Type the girl's code. Give pads only if the photo matches the girl in front of you.</p>
 <form class="row gap8" id="checkForm"><input id="pcode" value="PFH-4827" aria-label="Pickup code" class="pcode"><button class="bigbtn" style="background:#1F6B4A;padding:0 18px">Check</button></form>
 <div id="pResult" class="col gap10" hidden>
 <div class="card col gap10" style="align-items:center;text-align:center;border-color:#CFE6D9">
 <div class="photo"><svg width="110" height="110" viewBox="0 0 110 110" role="img" aria-label="Verified photo placeholder"><circle cx="55" cy="42" r="22" fill="#9CC9B2"/><path d="M15 110c0-24 18-40 40-40s40 16 40 40z" fill="#9CC9B2"/></svg></div>
 <b class="h3 big">Girl, 13</b>
-<small style="color:#4F3A44">Photo taken by [SCHOOL NURSE], [SCHOOL NAME] · [DATE]</small>
+<small style="color:#48446E">Photo taken by [SCHOOL NURSE], [SCHOOL NAME] · [DATE]</small>
 <span class="badge-ok" style="align-self:center">✓ 1 pack due for December</span>
 </div>
 <div class="grid2"><button class="bigbtn" id="giveBtn" style="background:#1F6B4A;height:56px">Matches · give 1 pack</button><button class="bigbtn" id="noMatch" style="background:#fff;color:#A3261B;border:2px solid #C0392B;height:56px">Doesn't match</button></div>
@@ -179,30 +179,30 @@
 <!-- REGISTER A GIRL WITHOUT A PHONE (nurse, teacher or volunteer) -->
 <section class="screen" id="register" aria-label="Register a girl">
 <div class="wrap rise">
-<div class="row gap10"><a href="#signin" class="back fun" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1420" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="font-size:26px">Register a girl</h1></div>
+<div class="row gap10"><a href="#signin" class="back fun" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E1650" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="font-size:26px">Register a girl</h1></div>
 <p class="muted">For girls with no phone or money. A nurse, teacher or PadsForHer volunteer fills this in with her.</p>
 <div id="regForm" class="col gap12">
 <div class="row gap12"><label class="photo-slot" id="photoSlot"><span id="photoLabel">Her photo</span><input type="file" accept="image/*" capture="user" id="photoIn" class="sr"></label>
 <div class="col gap6"><button type="button" class="bigbtn" style="height:44px;padding:0 16px;font-size:14px" onclick="document.getElementById('photoIn').click()">Take photo</button><small class="muted">Face only, plain background. Shown to pharmacists at pickup, never to givers.</small></div></div>
 <label class="field">Her full name<input id="gName" placeholder="First and last name"></label>
 <div class="grid2"><label class="field">Age<input inputmode="numeric" placeholder="e.g. 13" style="min-width:0"></label><label class="field">School or community<input id="gPlace" placeholder="e.g. Kajola" style="min-width:0"></label></div>
-<label class="row gap10 small" style="align-items:flex-start;color:#4F3A44"><input type="checkbox" id="consent" style="width:22px;height:22px;margin:0;flex:none;accent-color:#A3184A">Her parent or guardian agreed to this registration and photo.</label>
+<label class="row gap10 small" style="align-items:flex-start;color:#48446E"><input type="checkbox" id="consent" style="width:22px;height:22px;margin:0;flex:none;accent-color:#32339F">Her parent or guardian agreed to this registration and photo.</label>
 <button class="bigbtn signin" id="regBtn">Register and print her pad card</button>
 </div>
 <div id="padCard" class="col gap12" hidden>
-<div class="card col gap12" style="border:2px dashed #A3184A">
-<div class="row gap10"><img src="logo.svg" alt="" width="44" height="44"><span class="col"><b class="h3" style="font-size:18px">PadsForHer pad card</b><small class="muted">Free pads, 1 pack a month</small></span></div>
-<div class="row gap12"><div class="photo-slot small-slot" id="cardPhoto">Photo</div><span class="col gap4"><small class="muted">Pickup code</small><b class="h3" style="font-size:28px;letter-spacing:1px" id="cardCode">PFH-5190</b><small id="cardWho" style="color:#4F3A44"></small></span></div>
-<span class="small" style="color:#4F3A44">Show this card at any PadsForHer pharmacy pad point. Keep it safe; if it is lost, ask your nurse or teacher for a new one.</span>
+<div class="card col gap12" style="border:2px dashed #32339F">
+<div class="row gap10"><img src="pfh-logo-navy.png" alt="Pads for Her Initiative" style="height:36px;width:auto"><span class="col"><b class="h3" style="font-size:18px">PadsForHer pad card</b><small class="muted">Free pads, 1 pack a month</small></span></div>
+<div class="row gap12"><div class="photo-slot small-slot" id="cardPhoto">Photo</div><span class="col gap4"><small class="muted">Pickup code</small><b class="h3" style="font-size:28px;letter-spacing:1px" id="cardCode">PFH-5190</b><small id="cardWho" style="color:#48446E"></small></span></div>
+<span class="small" style="color:#48446E">Show this card at any PadsForHer pharmacy pad point. Keep it safe; if it is lost, ask your nurse or teacher for a new one.</span>
 </div>
 <button class="bigbtn" onclick="window.print()">Print card</button>
-<button class="bigbtn" id="regAgain" style="background:#fff;color:#2A1420;border:1px solid #F1D9E1">Register another girl</button>
+<button class="bigbtn" id="regAgain" style="background:#fff;color:#1E1650;border:1px solid #E2E0F7">Register another girl</button>
 </div>
 </div>
 </section>
 
 <nav class="tabbar" aria-label="Main">
-<a href="#home" data-tab="home" data-tint="#F28AA8"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>Home</a>
+<a href="#home" data-tab="home" data-tint="#F3A3CB"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>Home</a>
 <a href="#circle" data-tab="circle" data-tint="#FFC56B"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="10" r="2.5"/><path d="M3 20c0-4 2.5-7 5-7s5 3 5 7"/><path d="M12.5 20c0-3 1.6-5.5 3.5-5.5S19.5 17 19.5 20"/></svg></span>Circle</a>
 <a href="#learn" data-tab="learn" data-tint="#7FD1A8"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="m9 10 2 2 4-4"/></svg></span>Learn</a>
 <a href="#track" data-tab="track" data-tint="#C9B6F2"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><circle cx="12" cy="15" r="2"/></svg></span>Track</a>
