@@ -1,6 +1,6 @@
 # PadsForHer app (prototype)
 
-A clickable prototype of the PadsForHer Initiative app, designed by Anuri Reigneth O.
+A clickable prototype of the Pads for Her Initiative app.
 
 ![PadsForHer logo](logo.svg)
 
