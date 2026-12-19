@@ -45,7 +45,7 @@
   const rEl = document.getElementById('roles'); let role = 'A girl who needs support';
   Object.keys(tints).forEach((label) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'role fun'; b.textContent = label;
-    b._sync = () => { const on = role === label; b.style.background = on ? tints[label] : '#fff'; b.style.borderColor = on ? '#32339F' : '#E2E0F7'; b.setAttribute('aria-pressed', on); };
+    b._sync = () => { const on = role === label; b.style.background = on ? tints[label] : '#fff'; b.style.borderColor = on ? '#D83C8D' : '#F5DCE8'; b.setAttribute('aria-pressed', on); };
     b.onclick = () => { role = label; rEl.querySelectorAll('button').forEach((x) => x._sync()); };
     b._sync(); rEl.appendChild(b);
   });
@@ -54,11 +54,11 @@
   // Learn
   chips(document.getElementById('ages'), ['All ages', '9–12', '13–17', 'Parents'], 'All ages');
   const topics = [
-    ['1', 'Your first period', '6 short reads · audio in Yoruba, Igbo, Hausa', '#FBE3F1', '#32339F'],
+    ['1', 'Your first period', '6 short reads · audio in Yoruba, Igbo, Hausa', '#FBE3F1', '#D83C8D'],
     ['2', 'Pads: how to use and dispose', '4 reads · 1 video', '#FFF0D9', '#9A5B00'],
     ['3', 'Cramps and pain', 'When it is normal, when to see a nurse', '#E3F2EA', '#1F6B4A'],
     ['4', 'Myths and facts', '12 myths answered', '#ECE6FA', '#5B2A86'],
-    ['5', 'Body changes', 'Puberty, explained simply', '#FBE3F1', '#32339F'],
+    ['5', 'Body changes', 'Puberty, explained simply', '#FBE3F1', '#D83C8D'],
     ['6', 'Staying safe', 'Your body is yours · who to tell', '#E3F2EA', '#1F6B4A']
   ];
   const tEl = document.getElementById('topics');
@@ -86,6 +86,18 @@
   chips(document.getElementById('flows'), ['Light', 'Medium', 'Heavy'], 'Medium');
   chips(document.getElementById('feels'), ['Cramps', 'Tired', 'Headache', 'Sad', 'Happy', 'Missed school'], ['Cramps'], true);
 
+  // Pad circle numbers (sample data): everyone sees requests and how many were replied to
+  const circle = { req: 128, rep: 96 };
+  function renderStats() {
+    const wait = circle.req - circle.rep, pct = Math.round(circle.rep / circle.req * 100);
+    document.querySelectorAll('.sReq').forEach((e) => e.textContent = circle.req);
+    document.querySelectorAll('.sRep').forEach((e) => e.textContent = circle.rep);
+    document.querySelectorAll('.sWait').forEach((e) => e.textContent = wait);
+    document.querySelectorAll('.sBar').forEach((e) => e.style.width = pct + '%');
+    document.querySelectorAll('.sPct').forEach((e) => e.textContent = pct + '% of girls who asked got their pads');
+  }
+  renderStats();
+
   // Pad circle: ask (1 a month)
   const askBtn = document.getElementById('askBtn');
   askBtn.onclick = () => {
@@ -93,6 +105,7 @@
     document.getElementById('sentCard').hidden = false;
     document.getElementById('limitText').textContent = 'Your next request opens on 18 Jan.';
     askBtn.textContent = 'Next request: 18 Jan'; askBtn.disabled = true;
+    circle.req++; renderStats();
   };
 
   // Pad circle: give
@@ -103,7 +116,7 @@
     const row = document.createElement('div'); row.className = 'ask';
     row.innerHTML = `<span class="col gap4" style="flex:1;min-width:0"><b style="font-size:15px">${who}</b><small class="muted">${meta}</small></span>`;
     const b = document.createElement('button'); b.className = 'pay'; b.textContent = 'Send ₦1,200';
-    b.onclick = () => { if (b.classList.contains('done')) return; b.classList.add('done'); b.textContent = 'Sent'; helped++; document.getElementById('helped').textContent = helped; };
+    b.onclick = () => { if (b.classList.contains('done')) return; b.classList.add('done'); b.textContent = 'Sent'; helped++; document.getElementById('helped').textContent = helped; circle.rep++; renderStats(); };
     row.appendChild(b); aEl.appendChild(row);
   });
 
@@ -115,7 +128,7 @@
   const pEl = document.getElementById('points-list');
   pts.forEach(([name, meta, packs, sponsor]) => {
     const c = document.createElement('div'); c.className = 'card col gap8';
-    const bar = (n) => `<div style="height:8px;border-radius:4px;background:#E3E1FB;overflow:hidden"><div style="height:8px;width:${Math.min(100, n * 2)}%;background:${n < 10 ? '#D9573E' : '#1F6B4A'}"></div></div>`;
+    const bar = (n) => `<div style="height:8px;border-radius:4px;background:#FBE0EC;overflow:hidden"><div style="height:8px;width:${Math.min(100, n * 2)}%;background:${n < 10 ? '#D9573E' : '#1F6B4A'}"></div></div>`;
     c.innerHTML = `<div class="row between gap8"><span class="col gap4"><b style="font-size:15px">${name}</b><small class="muted">${meta}</small></span><span class="badge-ok" style="white-space:nowrap">✓ Verified</span></div><div class="barw">${bar(packs)}</div><div class="row between"><small class="strong left">${packs} packs left · ${sponsor}</small></div>`;
     const b = document.createElement('button'); b.className = 'pay bigbtn'; b.style.cssText = 'height:36px;padding:0 12px;font-size:12px;border-radius:10px'; b.textContent = 'Donate 10 packs';
     b.onclick = () => { if (b.disabled) return; packs += 10; c.querySelector('.barw').innerHTML = bar(packs); c.querySelector('.left').textContent = packs + ' packs left · ' + sponsor; b.textContent = 'Thank you!'; b.disabled = true; };
