@@ -197,9 +197,19 @@ h2{margin:0;font-size:17px}
 <p class="muted">A month of pads is about US$1. Your bank may charge a transfer fee.</p>
 </details>
 
-<a class="btn green" id="wa" target="_blank" rel="noopener">I've paid · tell PadsForHer on WhatsApp</a>
+<button class="btn green" id="donated">🎁 I've donated</button>
 <a class="btn ghost" id="share" target="_blank" rel="noopener">Share this drive with friends</a>
 <div class="note">Your gift buys pads for girls verified by their school nurse, teacher or a PadsForHer volunteer. We'll share photos and numbers from the Christmas drive on our pages.</div>
+</section>
+
+<!-- AFTER DONATING: sticker -->
+<section id="step3" class="body rise" hidden>
+<div style="text-align:center"><h2 style="font-size:24px">You're a Christmas star! ⭐</h2>
+<p class="muted" style="margin-top:6px">Here's your sticker. Download it and share it on your status, story or feed to invite your friends.</p></div>
+<canvas id="sticker" width="1080" height="1080" style="width:100%;height:auto;border-radius:24px;box-shadow:0 14px 30px rgba(122,35,132,.25)" role="img" aria-label="Your Christmas pad drive sticker"></canvas>
+<button class="btn" id="dl">⬇ Download my sticker</button>
+<button class="btn ghost" id="shareSticker">Share my sticker</button>
+<p class="muted" style="text-align:center">Thank you for keeping girls in pads this Christmas.</p>
 </section>
 
 <footer class="foot">
@@ -213,7 +223,7 @@ h2{margin:0;font-size:17px}
 
 <script>
 (function () {
-  const PRICE = 1200, WA = '2347082561799';
+  const PRICE = 1200;
   const plans = [
     { m: 1, name: '1 month', sub: 'Pads for the holiday' },
     { m: 3, name: '3 months', sub: 'Holiday into next term', tag: 'POPULAR' },
@@ -266,12 +276,10 @@ h2{margin:0;font-size:17px}
     document.getElementById('ref').textContent = ref;
     document.getElementById('copyAmt').onclick = () => copy(String(g.total), 'Amount copied');
     document.getElementById('copyRef').onclick = () => copy(ref, 'Reference copied');
-    const msg = `Hello Pads for Her Initiative, I have just sent ${naira(g.total)} for the Christmas pad drive: ${g.mText} of pads for ${g.gText}. Reference: ${ref}.`;
-    document.getElementById('wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
     const share = 'Schools are on holiday, but periods aren\u2019t. \u20a61,200 gives a girl pads for a month this Christmas. Join me: ' + location.origin + '/donate';
     document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent(share);
   }
-  const secs = ['step0', 'step1', 'step2'];
+  const secs = ['step0', 'step1', 'step2', 'step3'];
   function show(id) {
     secs.forEach((x) => document.getElementById(x).hidden = x !== id);
     document.getElementById('heroBig').hidden = id !== 'step0';
@@ -279,6 +287,67 @@ h2{margin:0;font-size:17px}
     window.scrollTo(0, 0);
   }
   document.getElementById('start').onclick = () => show('step1');
+  document.getElementById('donated').onclick = () => { show('step3'); drawSticker(); };
+
+  // ---- Sticker, drawn in the browser (nothing is uploaded)
+  const loadImg = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function padShape(c, x, y, s, rot, color) {
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.beginPath();
+    c.moveTo(-10, -24); c.arc(0, -24, 10, Math.PI, 0); c.lineTo(10, -9); c.bezierCurveTo(10, -7, 16, -7, 17, -5); c.lineTo(17, 5); c.bezierCurveTo(16, 7, 10, 7, 10, 9);
+    c.lineTo(10, 24); c.arc(0, 24, 10, 0, Math.PI); c.lineTo(-10, 9); c.bezierCurveTo(-10, 7, -16, 7, -17, 5); c.lineTo(-17, -5); c.bezierCurveTo(-16, -7, -10, -7, -10, -9); c.closePath();
+    c.lineWidth = 4; c.strokeStyle = color; c.stroke(); c.restore();
+  }
+  function star(c, x, y, r, color) { c.save(); c.translate(x, y); c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr2 = i % 2 ? r * .45 : r; c.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2); } c.closePath(); c.fillStyle = color; c.fill(); c.restore(); }
+  async function drawSticker() {
+    const g = gift(), cv = document.getElementById('sticker'), c = cv.getContext('2d');
+    try { await document.fonts.ready; } catch (_) {}
+    const [logo, pfh] = await Promise.all([loadImg('/app-logo-long-white.png'), loadImg('/pfh-logo-allwhite.png')]);
+    const bg = c.createRadialGradient(860, 80, 40, 540, 540, 900); bg.addColorStop(0, '#F06AAE'); bg.addColorStop(.35, '#D83C8D'); bg.addColorStop(.75, '#9B2C88'); bg.addColorStop(1, '#5A2580');
+    c.fillStyle = bg; c.fillRect(0, 0, 1080, 1080);
+    // garland
+    c.lineWidth = 12; c.strokeStyle = '#1F7A4D'; c.beginPath(); c.moveTo(0, 14);
+    for (let i = 0; i < 4; i++) c.quadraticCurveTo(135 + i * 270, 110, 270 + i * 270, 14);
+    c.stroke();
+    [[135, '#FFD86B'], [405, '#fff'], [675, '#FFD86B'], [945, '#fff']].forEach(([x, col]) => { c.beginPath(); c.arc(x, 62, 16, 0, 7); c.fillStyle = col; c.fill(); });
+    [270, 540, 810].forEach((x) => { c.beginPath(); c.arc(x, 18, 11, 0, 7); c.fillStyle = '#E3242B'; c.fill(); });
+    // snow
+    c.fillStyle = 'rgba(255,255,255,.75)';
+    [[90, 180, 7], [980, 220, 6], [60, 520, 5], [1010, 600, 7], [150, 900, 6], [940, 930, 5], [500, 140, 4]].forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); });
+    star(c, 960, 140, 30, '#FFD86B'); star(c, 70, 430, 18, 'rgba(255,255,255,.6)');
+    // card
+    c.save(); c.shadowColor = 'rgba(40,10,60,.35)'; c.shadowBlur = 40; c.shadowOffsetY = 16; rr(c, 110, 210, 860, 640, 56); c.fillStyle = '#fff'; c.fill(); c.restore();
+    // bow on card
+    c.fillStyle = '#1F7A4D'; c.fillRect(110, 280, 860, 26);
+    [[492, 246, -0.45], [588, 246, 0.45]].forEach(([x, y, r]) => { c.beginPath(); c.ellipse(x, y, 54, 30, r, 0, 7); c.fillStyle = '#2E9A63'; c.fill(); c.lineWidth = 10; c.strokeStyle = '#1F7A4D'; c.stroke(); });
+    c.beginPath(); c.moveTo(530, 300); c.lineTo(500, 360); c.lineTo(518, 352); c.lineTo(526, 372); c.lineTo(544, 306); c.fillStyle = '#1F7A4D'; c.fill();
+    c.beginPath(); c.moveTo(550, 300); c.lineTo(580, 360); c.lineTo(562, 352); c.lineTo(554, 372); c.lineTo(536, 306); c.fill();
+    c.beginPath(); c.arc(540, 268, 24, 0, 7); c.fillStyle = '#16603B'; c.fill();
+    // text
+    c.textAlign = 'center'; c.fillStyle = '#C42A7A'; c.font = '700 34px Inter, sans-serif'; c.fillText('✦  MERRY CHRISTMAS  ✦', 540, 402);
+    c.fillStyle = '#1E1650'; c.font = '700 84px Lora, Georgia, serif'; c.fillText('I gave pads', 540, 486); c.fillText('this Christmas', 540, 580);
+    padShape(c, 300, 690, 2.1, -0.35, '#D83C8D'); padShape(c, 780, 690, 2.1, 0.3, '#D83C8D');
+    c.fillStyle = '#48446E'; c.font = '600 38px Inter, sans-serif';
+    c.fillText(g.mText + ' of pads', 540, 680);
+    c.fillText('for ' + g.gText, 540, 732);
+    c.fillStyle = '#1F7A4D'; c.font = '800 30px Inter, sans-serif'; c.fillText('Big sis & big bro have her back 💗', 540, 806);
+    // footer
+    if (logo) { const h = 74, w = logo.width * h / logo.height; c.drawImage(logo, 540 - w / 2, 890, w, h); }
+    c.fillStyle = '#FFE0EF'; c.font = '700 30px Inter, sans-serif'; c.fillText('Join me: padsforher-app.vercel.app/donate', 540, 1010);
+    if (pfh) { const h = 56, w = pfh.width * h / pfh.height; c.globalAlpha = .9; c.drawImage(pfh, 1080 - w - 40, 1080 - h - 20, w, h); c.globalAlpha = 1; }
+  }
+  document.getElementById('dl').onclick = () => {
+    const a = document.createElement('a'); a.download = 'PadsForHer-Christmas-sticker.png';
+    a.href = document.getElementById('sticker').toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+  };
+  document.getElementById('shareSticker').onclick = () => {
+    const text = 'I gave pads this Christmas! Schools are on holiday, but periods aren\u2019t. Join me: ' + location.origin + '/donate';
+    document.getElementById('sticker').toBlob(async (blob) => {
+      const file = new File([blob], 'PadsForHer-Christmas-sticker.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text }); return; } catch (_) { return; } }
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    }, 'image/png');
+  };
   document.getElementById('next').onclick = () => { goPay(); show('step2'); };
   document.getElementById('back').onclick = () => show('step1');
   document.getElementById('back0').onclick = () => show('step0');
