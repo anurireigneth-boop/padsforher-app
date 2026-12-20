@@ -71,31 +71,82 @@ h2{margin:0;font-size:17px}
 .rise{animation:rise .45s ease-out both}@keyframes rise{from{transform:translateY(12px);opacity:.4}}
 .fall{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(260px)}}
 @media (prefers-reduced-motion:reduce){.rise,.fall{animation:none}.plan,.btn{transition:none}}
+.hero.xmas{background:radial-gradient(circle at 80% 0%,#F06AAE 0%,#D83C8D 30%,#9B2C88 70%,#5A2580 100%);padding-bottom:0}
+.garland{position:absolute;left:0;right:0;top:0;height:60px;pointer-events:none}
+.landing{min-height:calc(100vh - 0px)}
+.gift{display:block;margin:6px auto 0;width:100%;max-width:300px;height:auto}
+.merry{font-family:Lora,Georgia,serif;font-size:15px;font-weight:700;letter-spacing:3px;color:#FFD86B;text-transform:uppercase;margin-top:18px}
+.cta{margin:0 20px}
+.steps{display:flex;gap:6px;justify-content:center;padding:14px 0 0}
+.steps i{width:28px;height:6px;border-radius:3px;background:#F5DCE8;display:block}
+.steps i.on{background:#D83C8D}
+.list{display:flex;flex-direction:column;gap:10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #F5DCE8;font-size:14px;line-height:1.45}
+.li .ic{flex:none;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.btn.green{background:#1F7A4D;box-shadow:0 5px 0 #145536}
+.ribbon{background:#1F7A4D!important;color:#fff}
+.tag{background:#1F7A4D}
+.plan.on{box-shadow:0 4px 0 #F5C2DB, inset 0 0 0 1px #D83C8D}
+.bow{position:absolute;top:-14px;left:14px;font-size:20px}
 </style>
 </head>
 <body>
 <main class="wrap">
 
-<header class="hero">
+<header class="hero xmas" id="hero">
+<svg class="garland" viewBox="0 0 460 60" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 6 Q57 40 115 6 T230 6 T345 6 T460 6" stroke="#1F7A4D" stroke-width="6" fill="none"/>
+<circle cx="57" cy="26" r="7" fill="#FFD86B"/><circle cx="172" cy="26" r="7" fill="#fff"/><circle cx="287" cy="26" r="7" fill="#FFD86B"/><circle cx="402" cy="26" r="7" fill="#fff"/>
+<circle cx="115" cy="8" r="5" fill="#E3242B"/><circle cx="230" cy="8" r="5" fill="#E3242B"/><circle cx="345" cy="8" r="5" fill="#E3242B"/>
+</svg>
 <span class="snow fall" style="width:6px;height:6px;left:12%;top:10px"></span>
-<span class="snow fall" style="width:4px;height:4px;left:55%;top:-10px;animation-delay:-3s"></span>
-<span class="snow fall" style="width:5px;height:5px;left:82%;top:20px;animation-delay:-6s"></span>
-<svg class="star" style="right:22px;top:70px" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.3l-5 4.6 1.4 6.9L12 17.3 6.6 20.8 8 13.9 3 9.3l6.4-.7z" fill="currentColor"/></svg>
-<svg class="star" style="right:70px;top:120px;opacity:.5" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.3l-5 4.6 1.4 6.9L12 17.3 6.6 20.8 8 13.9 3 9.3l6.4-.7z" fill="currentColor"/></svg>
+<span class="snow fall" style="width:4px;height:4px;left:40%;top:-10px;animation-delay:-2s"></span>
+<span class="snow fall" style="width:5px;height:5px;left:66%;top:30px;animation-delay:-5s"></span>
+<span class="snow fall" style="width:4px;height:4px;left:88%;top:0;animation-delay:-7s"></span>
+<div style="position:relative;padding-top:34px">
 <img src="/app-logo-long-white.png" alt="Pads for her" class="logo">
-<h1>Schools are on holiday.<br>Periods aren't.</h1>
-<p>Over Christmas, girls lose the pads they get at school. Give a girl pads for the holiday, or for the whole year.</p>
-<span class="ribbon">🎄 CHRISTMAS PAD DRIVE</span>
+<div id="heroBig">
+<div class="merry">✦ Merry Christmas ✦</div>
+<h1 style="margin-top:8px">Schools are on holiday.<br>Periods aren't.</h1>
+<p>Over Christmas, girls lose the pads they get at school. This season, give the gift of dignity: pads for the holiday, or for the whole year.</p>
+<svg class="gift" viewBox="0 0 300 190" role="img" aria-label="A Christmas gift box of pads beside a small tree">
+<ellipse cx="150" cy="182" rx="130" ry="8" fill="#5A2580" opacity=".35"/>
+<path d="M232 176 L262 176 L247 150 Z M226 156 L268 156 L247 118 Z M230 132 L264 132 L247 96 Z" fill="#1F7A4D"/>
+<rect x="243" y="176" width="8" height="8" fill="#7A4A2A"/>
+<path d="M247 86 l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7-5.4-4.6 7-.6z" fill="#FFD86B"/>
+<circle cx="240" cy="140" r="3" fill="#E3242B"/><circle cx="254" cy="160" r="3" fill="#FFD86B"/><circle cx="249" cy="120" r="3" fill="#fff"/>
+<rect x="70" y="92" width="140" height="86" rx="10" fill="#fff"/>
+<rect x="62" y="74" width="156" height="26" rx="8" fill="#FBE0EC"/>
+<rect x="132" y="74" width="16" height="104" fill="#1F7A4D"/>
+<path d="M140 74 C112 40 88 58 112 74 Z M140 74 C168 40 192 58 168 74 Z" fill="#1F7A4D"/>
+<g transform="translate(104 138) rotate(-18)"><path d="M-10,-24 A10 10 0 0 1 10,-24 L10,-9 C10,-7 16,-7 17,-5 L17,5 C16,7 10,7 10,9 L10,24 A10 10 0 0 1 -10,24 L-10,9 C-10,7 -16,7 -17,5 L-17,-5 C-16,-7 -10,-7 -10,-9 Z" fill="none" stroke="#D83C8D" stroke-width="4"/></g>
+<g transform="translate(178 138) rotate(14)"><path d="M-10,-24 A10 10 0 0 1 10,-24 L10,-9 C10,-7 16,-7 17,-5 L17,5 C16,7 10,7 10,9 L10,24 A10 10 0 0 1 -10,24 L-10,9 C-10,7 -16,7 -17,5 L-17,-5 C-16,-7 -10,-7 -10,-9 Z" fill="none" stroke="#D83C8D" stroke-width="4"/></g>
+<path d="M44 150 C44 150 34 164 34 170 A10 10 0 0 0 54 170 C54 164 44 150 44 150 Z" fill="#E3242B" stroke="#fff" stroke-width="2.5"/>
+</svg>
+</div>
+</div>
 </header>
 
-<!-- STEP 1: choose -->
-<section id="step1" class="body rise">
+<!-- PAGE 1: welcome -->
+<section id="step0" class="body rise">
+<div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 <div class="why">
 <div><b>₦1,200</b><small>pads for one girl for a month</small></div>
 <div><b>23%</b><small>of girls in Nigeria have missed school in their period</small></div>
 <div><b>₦14,400</b><small>pads for one girl for a whole year</small></div>
 </div>
+<div class="list">
+<div class="li"><span class="ic" style="background:#FBE0EC">🎁</span><span><b>Your gift:</b> choose pads for 1, 3, 6 or 12 months, for one girl or many.</span></div>
+<div class="li"><span class="ic" style="background:#E3F2EA">✅</span><span><b>Real girls:</b> every girl is verified by her school nurse, teacher or a PadsForHer volunteer.</span></div>
+<div class="li"><span class="ic" style="background:#FFF0D9">⭐</span><span><b>See the impact:</b> we'll share photos and numbers from the Christmas drive.</span></div>
+</div>
+<button class="btn" id="start" style="height:62px;font-size:18px">🎄 Donate this Christmas</button>
+<p class="muted" style="text-align:center">Pay by bank transfer in naira or US dollars. It takes 2 minutes.</p>
+</section>
 
+<!-- STEP 1: choose -->
+<section id="step1" class="body rise" hidden>
+<div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
 <div class="col" style="display:flex;flex-direction:column;gap:10px">
 <h2>1. Choose your gift</h2>
 <div class="plans" id="plans"></div>
@@ -116,14 +167,16 @@ h2{margin:0;font-size:17px}
 </div>
 
 <button class="btn" id="next">Continue to give</button>
+<button class="back" id="back0" style="align-self:center">‹ Back</button>
 <p class="muted" style="text-align:center">Giving from abroad? You can pay into our USD account on the next page.</p>
 </section>
 
 <!-- STEP 2: pay -->
 <section id="step2" class="body rise" hidden>
+<div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
 <button class="back" id="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Change my gift</button>
 <div>
-<h2 style="font-size:22px">Thank you for giving</h2>
+<h2 style="font-size:22px">Thank you, and Merry Christmas! 🎄</h2>
 <p class="muted" id="giftLine" style="margin-top:4px"></p>
 </div>
 
@@ -144,7 +197,7 @@ h2{margin:0;font-size:17px}
 <p class="muted">A month of pads is about US$1. Your bank may charge a transfer fee.</p>
 </details>
 
-<a class="btn wa" id="wa" target="_blank" rel="noopener">I've paid · tell PadsForHer on WhatsApp</a>
+<a class="btn green" id="wa" target="_blank" rel="noopener">I've paid · tell PadsForHer on WhatsApp</a>
 <a class="btn ghost" id="share" target="_blank" rel="noopener">Share this drive with friends</a>
 <div class="note">Your gift buys pads for girls verified by their school nurse, teacher or a PadsForHer volunteer. We'll share photos and numbers from the Christmas drive on our pages.</div>
 </section>
@@ -217,11 +270,18 @@ h2{margin:0;font-size:17px}
     document.getElementById('wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
     const share = 'Schools are on holiday, but periods aren\u2019t. \u20a61,200 gives a girl pads for a month this Christmas. Join me: ' + location.origin + '/donate';
     document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent(share);
-    document.getElementById('step1').hidden = true; document.getElementById('step2').hidden = false;
+  }
+  const secs = ['step0', 'step1', 'step2'];
+  function show(id) {
+    secs.forEach((x) => document.getElementById(x).hidden = x !== id);
+    document.getElementById('heroBig').hidden = id !== 'step0';
+    document.getElementById('hero').style.paddingBottom = id === 'step0' ? '0' : '22px';
     window.scrollTo(0, 0);
   }
-  document.getElementById('next').onclick = goPay;
-  document.getElementById('back').onclick = () => { document.getElementById('step2').hidden = true; document.getElementById('step1').hidden = false; window.scrollTo(0, 0); };
+  document.getElementById('start').onclick = () => show('step1');
+  document.getElementById('next').onclick = () => { goPay(); show('step2'); };
+  document.getElementById('back').onclick = () => show('step1');
+  document.getElementById('back0').onclick = () => show('step0');
   document.querySelectorAll('[data-copy]').forEach((b) => b.onclick = () => copy(b.dataset.copy, 'Account number copied'));
 })();
 </script>
